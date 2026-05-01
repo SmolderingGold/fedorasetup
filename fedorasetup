@@ -1,0 +1,49 @@
+Update and enable RPM
+---
+sudo dnf update -y
+
+sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm -y && \ sudo dnf config-manager setopt fedora-cisco-openh264.enabled=1
+
+---
+Codecs:
+sudo dnf install libavcodec-freeworld umu-launcher bubblewrap python3-gobject python3-requests python3-pillow p7zip wget -y && sudo dnf config-manager setopt fedora-cisco-openh264.enabled=1 && sudo dnf install rpmfusion-*-appstream-data -y && sudo dnf swap ffmpeg-free ffmpeg --allowerasing -y && sudo dnf groupupdate multimedia --setop="install_weak_deps=False" --exclude=PackageKit-gstreamer-plugin -y && sudo dnf groupupdate sound-and-video -y
+
+
+----
+Flatpak:
+
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+---
+
+Steam:
+
+sudo dnf install steam -y
+
+---
+
+Faugus launcher:
+
+sudo dnf -y copr enable faugus/faugus-launcher
+sudo dnf -y install faugus-launcher
+
+---
+Vesktop
+
+flatpak install flathub dev.vencord.Vesktop -y
+
+--- 
+
+Betterbird
+
+flatpak install flathub eu.betterbird.Betterbird -y
+
+---
+
+Brave:
+
+sudo dnf install dnf-plugins-core
+
+sudo dnf config-manager addrepo --from-repofile=https://brave-browser-rpm-nightly.s3.brave.com/brave-browser-nightly.repo
+
+sudo dnf install brave-origin-nightly
